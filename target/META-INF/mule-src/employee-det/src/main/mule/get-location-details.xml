@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:file="http://www.mulesoft.org/schema/mule/file"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="get-location-detailsFlow" doc:id="b63f98d1-c050-44f0-a217-d88045f18844" >
+		<logger level="INFO" doc:name="Logger" doc:id="7cf8f95f-fc8c-4d68-afbc-1e12b929617d" message="Location flow started"/>
+		<set-variable value="#[payload.locName]" doc:name="Set Variable" doc:id="72ab572f-2978-4fcc-a86e-ace5f92fa7f3" variableName="loc"/>
+		<file:read doc:name="Read" doc:id="f4dce7ec-be82-4828-befe-165ce06ce08d" config-ref="File_Config1" path="C:\Users\jagdish.thakare_jade\Anypoint Studio\workspace\employee-det\src\main\resources\loc.csv"/>
+		<ee:transform doc:name="Transform Message" doc:id="8926b481-eed7-4e34-a8a8-d42d0abf59f7" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload filter ((item, index) -> item.location == vars.loc)]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>

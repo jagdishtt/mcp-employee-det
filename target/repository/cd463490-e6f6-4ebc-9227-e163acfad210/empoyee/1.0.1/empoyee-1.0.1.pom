@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cd463490-e6f6-4ebc-9227-e163acfad210</groupId>
+  <artifactId>empoyee</artifactId>
+  <version>1.0.1</version>
+  <name>empoyee</name>
+  <properties>
+    <classifier>raml</classifier>
+    <main>empoyee.raml</main>
+    <status>published</status>
+    <originalFormatVersion>1.0</originalFormatVersion>
+    <apiVersion>v1</apiVersion>
+    <projectId>9993f3a6-5d5a-42a5-a18d-5fa836afe41f</projectId>
+    <branchId>master</branchId>
+    <commitId>23a6495d3c13fc284bacaaeb4ca18257e1822806</commitId>
+    <keywords/>
+    <type>rest-api</type>
+    <mainFile>empoyee.raml</mainFile>
+  </properties>
+  <repositories>
+    <repository>
+      <id>anypoint-exchange</id>
+      <url>https://maven.anypoint.mulesoft.com/api/v3/maven</url>
+    </repository>
+  </repositories>
+</project>

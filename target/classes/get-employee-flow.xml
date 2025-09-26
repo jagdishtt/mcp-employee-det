@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:file="http://www.mulesoft.org/schema/mule/file"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<file:config name="File_Config1" doc:name="File Config" doc:id="b7f2bcd0-825b-4843-8c60-62f782cd2a7c" />
+	<file:config name="File_Config" doc:name="File Config" doc:id="66701bfd-a552-419c-9ff0-83efa419d97d" />
+	<flow name="get-employee-flowFlow" doc:id="070eb4b4-e92a-48ca-a362-81d593467c04" >
+		<set-variable value="#[payload.employeeId]" doc:name="Set Variable" doc:id="8bd6e00a-158e-42ad-bb8d-7325bfdbae61" variableName="empId"/>
+		<file:read doc:name="Read" doc:id="311c0a47-6eae-4d93-b68b-c5607aa69feb" config-ref="File_Config" path="C:\Users\jagdish.thakare_jade\Anypoint Studio\workspace\employee-det\src\main\resources\emp.csv"/>
+		<ee:transform doc:name="Transform Message" doc:id="87339a08-0022-42ad-8c5f-4b27328e10c9" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload filter ((item, index) -> item.id == vars.empId)]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="84643ec5-5d98-49aa-b06b-712e36b7c348" />
+	</flow>
+</mule>
